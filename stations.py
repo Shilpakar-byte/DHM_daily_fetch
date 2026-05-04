@@ -546,5 +546,4 @@ STATIONS = {
     "West_Seti_River_Chainpur": {
         "seriesid": "21365",
         "worksheet": "West_Seti_River_Chainpur"
-    }
 }
