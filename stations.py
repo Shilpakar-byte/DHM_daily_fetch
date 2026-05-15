@@ -28,7 +28,7 @@ STATIONS = {
         "worksheet": "Bagmati_River_Sundarijal_Bridge"
     },
     "Balefi_Jalbire": {
-        "seriesid": "32,",
+        "seriesid": "32",
         "worksheet": "Balefi_Jalbire"
     },
     "Balkhu_Khola_Balambu": {
