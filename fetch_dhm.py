@@ -26,7 +26,7 @@ def fetch_dhm_daily(seriesid):
     table_html = data["data"]["table"]
     df = pd.read_html(StringIO(table_html))[0]
 
-    df["Date"] = pd.to_datetime(df["Date"], dayfirst=True)  # fix date format warning too
+    df["Date"] = pd.to_datetime(df["Date"], format="mixed", dayfirst=True)
     return df
 
 
@@ -55,7 +55,7 @@ def update_worksheet(sh, worksheet_name, new_df):
     existing_df = pd.DataFrame(existing_records)
 
     if not existing_df.empty:
-        existing_df["Date"] = pd.to_datetime(existing_df["Date"], dayfirst=True)
+        existing_df["Date"] = pd.to_datetime(existing_df["Date"], format="ISO8601")
         min_new, max_new = new_df["Date"].min(), new_df["Date"].max()
         existing_df = existing_df[~existing_df["Date"].between(min_new, max_new)]
         combined = pd.concat([existing_df, new_df], ignore_index=True)
