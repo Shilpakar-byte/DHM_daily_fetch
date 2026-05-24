@@ -3,7 +3,7 @@ name: Fetch DHM Daily Discharge
 # Trigger: daily at 12:05 PM UTC (adjust your local time accordingly), or manual run
 on:
   schedule:
-    - cron: '15 4 * * *'  # runs daily at 10:00 AM NPT
+    - cron: '15 4 * * */2'  # runs daily at 10:00 AM NPT
   workflow_dispatch:
 
 jobs:
